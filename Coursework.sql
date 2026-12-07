@@ -17,6 +17,18 @@ CREATE TABLE Country (
   budget INT
 );
 
+CREATE TABLE ClimateInformation (
+  infoID INT PRIMARY KEY,
+  countryID INT NOT NULL,
+  recordDate DATE,
+  temperature DECIMAL(4,1),
+  seaLevel DECIMAL(6,2),
+  pollutionLevel INT,
+  riverPollution INT,
+  emissions DECIMAL(10,2),
+  FOREIGN KEY (countryID) REFERENCES Country(countryID)
+);
+
 CREATE TABLE Event (
   topicID INT PRIMARY KEY,
   startDate DATE,
