@@ -29,6 +29,19 @@ CREATE TABLE ClimateInformation (
   FOREIGN KEY (countryID) REFERENCES Country(countryID)
 );
 
+CREATE TABLE Community (
+  communityID INT PRIMARY KEY,
+  countryID INT NOT NULL,
+  settlementName VARCHAR(50) NOT NULL,
+  population INT NOT NULL,
+  waterLevel INT,
+  cropYield INT,
+  airPollution INT,
+  waterPollution INT,
+  FOREIGN KEY (countryID) REFERENCES Country(countryID),
+  CHECK (population > 0)
+);
+
 CREATE TABLE Event (
   topicID INT PRIMARY KEY,
   startDate DATE,
