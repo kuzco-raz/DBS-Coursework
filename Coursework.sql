@@ -59,14 +59,15 @@ INSERT INTO ClimateInformation(infoID, countryID, recordDate, temperature, seaLe
 VALUES -- Temperature is in celcius, sea level in cm, pollution and river pollution level is a scale of 0-100, for emmissions Million tonnes CO₂ equivalent
 (1500, 0160, NULL, 28.9, 29600, 89, 90, 2.45),
 (1501, 0161, NULL, 28, 11600, 63, 70, 0.44);
---(1502, 0162,),
---(1503, 0163,),
---(1504, 0164,),
---(1505, 0165,),
---(1506, 0166,),
---(1507, 0167,),
---(1508, 0168,),
---(1509, 0169,);
+(1502, 0162, NULL, 18.5, 85300, 64, 78, 0.76),
+(1503, 0163, NULL, 27, 72600, 89, 75, 4.5),
+(1504, 0164, NULL, 27.5, 0, 74, 72, 0.41), -- Guinea_Bissau's sea level is the atlantic ocean, hence it being 0 metres above sea level.
+(1505, 0165, NULL, 27.5, 56800, 62, 84, 12.9),
+(1506, 0166, NULL, 14.75, 188400, 82, 84, 11.2),
+(1507, 0167, NULL, 29, 41000, 66, 77, 1.37),
+(1508, 0168, NULL, 27.5, 24300, 70, 80, 0.85),
+(1509, 0169, NULL, 29.6, 34300, 57, 81, 7.8);
+
 CREATE TABLE Community (
   communityID INT PRIMARY KEY,
   countryID INT NOT NULL,
