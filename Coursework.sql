@@ -1,13 +1,13 @@
 -- Target DBMS: MySQL
 SET FOREIGN_KEY_CHECKS = 0; -- this is TEMPORARY code produced by claude - just to get the docker to work in terminal - we will remove this before submission.
-DROP TABLE IF EXISTS Country_Topic, Event, Country, Topic;
+DROP TABLE IF EXISTS Country_Topic, Event, Country, Topic, ClimateInformation, Community;
 SET FOREIGN_KEY_CHECKS = 1;
 
 CREATE TABLE Topic (
   topicID INT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
   priority INT,
-  costToManage DECIMAL(12,2)
+  costToManage DECIMAL(15,2)
 );
 
 INSERT INTO Topic(topicID, name, priority, costToManage) -- Priority and costs are yet to be decided.
@@ -26,7 +26,7 @@ VALUES
 CREATE TABLE Country (
   countryID INT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
-  population INT,
+  population DECIMAL(8,2),
   budget INT
 );
 
@@ -34,7 +34,7 @@ INSERT INTO Country(countryID, name, population, budget) -- Budget is yet to be 
 VALUES -- Population is in millions, meanining Afghanistan has a population of approximately 45.05 million
 (0160, 'CHAD', 21.56, NULL),
 (0161, 'CENTRAL_AFRICAN_REPUBLIC', 5.7, NULL),
-(0162, 'ERITREA', 3,7, NULL),
+(0162, 'ERITREA', 3.7, NULL),
 (0163, 'DEMOCRATIC_REPUBLIC_OF_CONGO', 117.65, NULL),
 (0164, 'GUINEA_BISSAU', 2.23, NULL),
 (0165, 'SUDAN', 53.28, NULL),
@@ -48,7 +48,7 @@ CREATE TABLE ClimateInformation (
   countryID INT NOT NULL,
   recordDate DATE,
   temperature DECIMAL(4,1),
-  seaLevel DECIMAL(6,2),
+  seaLevel DECIMAL(10,2),
   pollutionLevel INT,
   riverPollution INT,
   emissions DECIMAL(10,2),
@@ -57,22 +57,22 @@ CREATE TABLE ClimateInformation (
 
 INSERT INTO ClimateInformation(infoID, countryID, recordDate, temperature, seaLevel, pollutionLevel, riverPollution, emissions)
 VALUES -- Temperature is in celcius, sea level in cm, pollution and river pollution level is a scale of 0-100, for emmissions Million tonnes CO₂ equivalent
-(1500, 0160, 2025-09-01, 28.9, 29600, 89, 90, 2.45),
-(1501, 0161, 2025-09-01, 28, 11600, 63, 70, 0.44);
-(1502, 0162, 2025-09-01, 18.5, 85300, 64, 78, 0.76),
-(1503, 0163, 2025-09-01, 27, 72600, 89, 75, 4.5),
-(1504, 0164, 2025-09-01, 27.5, 0, 74, 72, 0.41), -- Guinea_Bissau's sea level is the atlantic ocean, hence it being 0 metres above sea level.
-(1505, 0165, 2025-09-01, 27.5, 56800, 62, 84, 12.9),
-(1506, 0166, 2025-09-01, 14.75, 188400, 82, 84, 11.2),
-(1507, 0167, 2025-09-01, 29, 41000, 66, 77, 1.37),
-(1508, 0168, 2025-09-01, 27.5, 24300, 70, 80, 0.85),
-(1509, 0169, 2025-09-01, 29.6, 34300, 57, 81, 7.8);
+(1500, 0160, '2025-09-01', 28.9, 29600, 89, 90, 2.45),
+(1501, 0161, '2025-09-01', 28, 11600, 63, 70, 0.44),
+(1502, 0162, '2025-09-01', 18.5, 85300, 64, 78, 0.76),
+(1503, 0163, '2025-09-01', 27, 72600, 89, 75, 4.5),
+(1504, 0164, '2025-09-01', 27.5, 0, 74, 72, 0.41), -- Guinea_Bissau's sea level is the atlantic ocean, hence it being 0 metres above sea level.
+(1505, 0165, '2025-09-01', 27.5, 56800, 62, 84, 12.9),
+(1506, 0166, '2025-09-01', 14.75, 188400, 82, 84, 11.2),
+(1507, 0167, '2025-09-01', 29, 41000, 66, 77, 1.37),
+(1508, 0168, '2025-09-01', 27.5, 24300, 70, 80, 0.85),
+(1509, 0169, '2025-09-01', 29.6, 34300, 57, 81, 7.8);
 
 CREATE TABLE Community (
   communityID INT PRIMARY KEY,
   countryID INT NOT NULL,
   settlementName VARCHAR(50) NOT NULL,
-  population INT NOT NULL,
+  population DECIMAL(8,2) NOT NULL,
   waterLevel INT,
   airPollution INT,
   waterPollution INT,
