@@ -10,18 +10,18 @@ CREATE TABLE Topic (
   costToManage DECIMAL(15,2)
 );
 
-INSERT INTO Topic(topicID, name, priority, costToManage) -- Priority and costs are yet to be decided.
+INSERT INTO Topic(topicID, name, priority, costToManage) 
 VALUES 
-(0001, 'RISING_TEMPERATURES', 1, 10000000.00), --Country
-(0002, 'PROMISES_TO_ACTION', 2, 500000.00), -- Event
-(0003, 'DELIVERING_CLIMATE_FINANCE', 3, 350000000.00), --Event
-(0004, 'HELPING_COMMUNITIES_ADAPT_TO_WARMER_CLIMATES', 4, 10000000.00), --Country
-(0005, 'CLEAN_ENERGY_TRANSITION', 5, 20000000.00), --Country
-(0006, 'CUTTING_METHANE_EMISSIONS', 6, 4000000.00), --Country
-(0007, 'WASTE_MANAGEMENT', 7, 230000000.00), --Country
-(0008, 'STRENGTHENING_INTERNATIONAL_CLIMATE_COORPERATION', 8, 456000050.12), --Event
-(0009, 'ADAPTATION_FOR_FUTURE', 9, 34500075012.00), --Country
-(0010, 'CLEAN_RIVERS_AND_SEAS', 10, 34224243432.00); --Country
+(0001, 'RISING_TEMPERATURES', 1, 10000000.00), 
+(0002, 'PROMISES_TO_ACTION', 2, 500000.00), 
+(0003, 'DELIVERING_CLIMATE_FINANCE', 3, 350000000.00), 
+(0004, 'HELPING_COMMUNITIES_ADAPT_TO_WARMER_CLIMATES', 4, 10000000.00), 
+(0005, 'CLEAN_ENERGY_TRANSITION', 5, 20000000.00), 
+(0006, 'CUTTING_METHANE_EMISSIONS', 6, 4000000.00), 
+(0007, 'WASTE_MANAGEMENT', 7, 230000000.00), 
+(0008, 'STRENGTHENING_INTERNATIONAL_CLIMATE_COORPERATION', 8, 456000050.12), 
+(0009, 'ADAPTATION_FOR_FUTURE', 9, 34500075012.00), 
+(0010, 'CLEAN_RIVERS_AND_SEAS', 10, 34224243432.00); 
 
 CREATE TABLE Country (
   countryID INT PRIMARY KEY,
@@ -30,8 +30,8 @@ CREATE TABLE Country (
   budget INT
 );
 
-INSERT INTO Country(countryID, name, population, budget) -- Budget is yet to be decided so a placeholder will be put in its place.
-VALUES -- Population is in millions, meanining Afghanistan has a population of approximately 45.05 million
+INSERT INTO Country(countryID, name, population, budget) 
+VALUES 
 (0160, 'CHAD', 21.56, NULL),
 (0161, 'CENTRAL_AFRICAN_REPUBLIC', 5.7, NULL),
 (0162, 'ERITREA', 3.7, NULL),
@@ -56,14 +56,14 @@ CREATE TABLE ClimateInformation (
 );
 
 INSERT INTO ClimateInformation(infoID, countryID, recordDate, temperature, seaLevel, pollutionLevel, riverPollution, emissions)
-VALUES -- Temperature is in celcius, sea level in cm, pollution and river pollution level is a scale of 0-100, for emmissions Million tonnes CO₂ equivalent
+VALUES 
 (1500, 0160, '2025-09-01', 28.9, 29600, 89, 90, 2.45),
 (1501, 0161, '2025-09-01', 28, 11600, 63, 70, 0.44),
 (1502, 0162, '2025-09-01', 18.5, 85300, 64, 78, 0.76),
 (1503, 0163, '2025-09-01', 27, 72600, 89, 75, 4.5),
-(1504, 0164, '2025-09-01', 27.5, 0, 74, 72, 0.41), -- Guinea_Bissau's sea level is the atlantic ocean, hence it being 0 metres above sea level.
+(1504, 0164, '2025-09-01', 27.5, 0, 74, 72, 0.41), 
 (1505, 0165, '2025-09-01', 27.5, 56800, 62, 84, 12.9),
-(1506, 0166, '2025-09-01', 14.75, 188400, 82, 84, 11.2),
+(1506, 0166, '2025-09-01', 14.8, 188400, 82, 84, 11.2),
 (1507, 0167, '2025-09-01', 29, 41000, 66, 77, 1.37),
 (1508, 0168, '2025-09-01', 27.5, 24300, 70, 80, 0.85),
 (1509, 0169, '2025-09-01', 29.6, 34300, 57, 81, 7.8);
@@ -81,7 +81,7 @@ CREATE TABLE Community (
 );
 
 INSERT INTO Community(communityID,countryID,settlementName,population,waterLevel,airPollution,waterPollution)
-VALUES -- Population is in millions, water level is in metres, and both pollution levels are done on a scale from 0-100.
+VALUES 
 (9160, 0160, "N'Djamena", 1.09, 18, 89, 72),
 (9161, 0161, "Bangui", 1.05, 26, 75, 86),
 (9162, 0162, "Asmara", 0.23, 29, 55, 60),
@@ -123,7 +123,7 @@ CREATE TABLE Country_Topic (
 
 INSERT INTO Country_Topic(countryID, topicID, severity)
 VALUES
-(0160, 0001, 9), --Severity is measured on a scale of 0-10
+(0160, 0001, 9), 
 (0161, 0001, 9),
 (0162, 0001, 5),
 (0163, 0001, 8),
@@ -189,3 +189,7 @@ VALUES
 (0168, 0010, 7),
 (0169, 0010, 8);
 
+-- Budget is yet to be decided so a placeholder will be put in its place.
+-- Population is in millions, meanining Afghanistan has a population of approximately 45.05 million
+-- Temperature is in celcius, sea level in cm, pollution and river pollution level is a scale of 0-100, for emmissions Million tonnes CO₂ equivalent
+-- Guinea_Bissau's sea level is the atlantic ocean, hence it being 0 metres above sea level.
