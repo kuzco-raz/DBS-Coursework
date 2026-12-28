@@ -1,3 +1,4 @@
+-- Target DBMS: MySQL
 DROP TABLE IF EXISTS ElectricVehicleScheme, HeatPumpScheme, TreePlanting;
 DROP TABLE IF EXISTS Action_Issue, Action_Country, Organisation_Country, Funding, Issue;
 DROP TABLE IF EXISTS Action, Organisation, Country_Topic, Event;
