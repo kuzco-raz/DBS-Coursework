@@ -341,6 +341,11 @@ JOIN Topic t ON t.topicID = e.topicID
 WHERE YEAR(e.startDate) = 2026 
 AND e.typeOfEvent = 'Conference';
 
+SELECT c.name, m.settlementName, m.airPollution
+FROM Community m
+JOIN Country c ON c.countryID = m.countryID
+WHERE m.airPollution > 100;
+
 SELECT c.name, a.settlementName AS morePolluted, b.settlementName AS lessPolluted
 FROM Community a
 JOIN Community b ON a.countryID = b.countryID
@@ -352,3 +357,9 @@ FROM Country c
 JOIN ClimateInformation i ON i.countryID = c.countryID
 GROUP BY c.countryID, c.name
 HAVING AVG(i.temperature) > 20;
+
+SELECT c.name
+FROM Country c
+WHERE NOT EXISTS (
+  SELECT 1 FROM Funding f WHERE f.countryID = c.countryID
+);
