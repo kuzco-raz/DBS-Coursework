@@ -335,23 +335,40 @@ INSERT INTO Action_Country (actionID, countryID) VALUES
 -- Guinea_Bissau's sea level is the atlantic ocean, hence it being 0 metres above sea level.
 
 
+-- Basic queries 
 
+-- Which conferences start in 2026?
 SELECT t.name, e.location, e.startDate 
 FROM Event e 
 JOIN Topic t ON t.topicID = e.topicID 
 WHERE YEAR(e.startDate) = 2026 
 AND e.typeOfEvent = 'Conference';
 
+-- Which communities have an air pollution level above 100?
+
 SELECT c.name, m.settlementName, m.airPollution
 FROM Community m
 JOIN Country c ON c.countryID = m.countryID
 WHERE m.airPollution > 100;
 
+-- Which actions last 2 years or more and include the countries which they occurred?
+
+SELECT a.typeOfAction, c.name
+FROM Action a 
+JOIN Action_Country ac ON a.actionID= ac.actionID
+JOIN Country c ON ac.countryID=c.countryID
+WHERE TIMESTAMPDIFF(MONTH, a.startDate, a.expectedEndDate)>= 24;
+
+-- Medium queries 
+
+-- Within the same country, which communities have more polluted water than others?
 SELECT c.name, a.settlementName AS morePolluted, b.settlementName AS lessPolluted
 FROM Community a
 JOIN Community b ON a.countryID = b.countryID
 AND a.waterPollution > b.waterPollution
 JOIN Country c ON c.countryID = a.countryID;
+
+-- Which countries have an average temperature above 20 degrees C?
 
 SELECT c.name, ROUND(AVG(i.temperature), 1) AS avgTemp
 FROM Country c
@@ -359,8 +376,47 @@ JOIN ClimateInformation i ON i.countryID = c.countryID
 GROUP BY c.countryID, c.name
 HAVING AVG(i.temperature) > 20;
 
+-- How much has each organisation funded? 
+SELECT o.name,
+      COUNT(f.fundingID) AS projectsFunded,
+      SUM(f.totalBudget) AS totalFunding
+FROM Organisation o
+LEFT JOIN Funding f ON f.orgID=o.orgID
+GROUP BY o.orgID,o.name
+ORDER BY totalFunding DESC;
+
+-- Advanced queries 
+
+-- Which countries have received no funding?
+
 SELECT c.name
 FROM Country c
 WHERE NOT EXISTS (
   SELECT 1 FROM Funding f WHERE f.countryID = c.countryID
 );
+
+-- Which countries are most vulnerable?
+SELECT c.name,AVG(ct.severity) AS avgSeverity
+FROM Country c
+JOIN Country_Topic ct ON c.countryID=ct.countryID
+GROUP BY c.countryID,c.name
+HAVING AVG(ct.severity) > (SELECT AVG(severity) FROM Country_Topic)
+ORDER BY avgSeverity DESC;
+
+-- Which communities have above average water pollution and below average water level?
+
+SELECT comm.settlementName, comm.waterPollution, comm.waterLevel
+FROM Community comm
+WHERE comm.waterPollution > (SELECT AVG(waterPollution) FROM Community) AND comm.waterLevel < (SELECT AVG(waterLevel) FROM Community);
+
+-- In which countries does every recorded topic have a severity of 7 or more?
+
+SELECT c.name
+FROM Country c
+WHERE NOT EXISTS (
+  SELECT 1 
+  FROM Country_Topic ct 
+  WHERE ct.countryID = c.countryID AND ct.severity <7
+);
+
+  
