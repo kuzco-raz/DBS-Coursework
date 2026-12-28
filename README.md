@@ -102,9 +102,9 @@ then repeat step 1.
 
 ## Submission checklist
 
-- [ ] `Coursework.sql` with `-- Target DBMS: MySQL` at the top
-- [ ] Runs on a fresh database with no errors
-- [ ] At least 5 tables, with constraints and a generalisation
-- [ ] At least 10 rows per table, no table over 50 rows
+- [x] `Coursework.sql` with `-- Target DBMS: MySQL` at the top
+- [x] Runs on a fresh database with no errors
+- [x] At least 5 tables, with constraints and a generalisation
+- [x] At least 10 rows per table, no table over 50 rows
 - [ ] 3 basic, 3 medium and 4 advanced queries
 - [ ] 6-page PDF (title and contributions, schema and data, queries and limitations, mapping, normalisation, GenAI declaration and reflection)
